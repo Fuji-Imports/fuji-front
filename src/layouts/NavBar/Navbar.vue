@@ -4,6 +4,21 @@
       <q-toolbar>
         <q-btn flat dense round icon="menu" @click="toggleLeftDrawer" />
         <q-toolbar-title >Fuji Imports</q-toolbar-title>
+        <div>
+          <q-input
+            label="Search"
+            dense
+            outlined
+          >
+          <template v-slot:append>
+            <q-icon
+              name="search"
+              class="cursor-pointer"
+            >
+            </q-icon>
+          </template>
+          </q-input>
+        </div>
         <div class="q-gutter-sm">
           <q-btn flat round icon="notifications"/>
           <q-btn flat round icon="person"/>

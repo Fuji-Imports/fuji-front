@@ -37,20 +37,15 @@
                 />
             </div>
             <q-separator/>
-            <ListaClientes v-if="somenteEndereco == 'S'" class="q-mt-sm"/>
-            <ListaVendas v-if="somenteEndereco == 'N'" class="q-mt-sm"/>
         </q-form>
     </div>
 </template>
 
-<script setup lang="ts">
-import {FiltrosClientes} from "../components/cliente";
-import ListaClientes from "../components/ListaClientes.vue";
-import ListaVendas from "../components/ListaVendas.vue";
+<script setup>
 import {ref} from "vue";
 const somenteEndereco = ref("N");
 
-const filtros = ref<FiltrosClientes>({
+const filtros = ({
   nome: "",
   telefone: "",
   periodo: "",
@@ -70,9 +65,4 @@ const create = () => {
 const vendaSemBalcao = () => {
     console.log('Venda de balcão sem cliente');
 }
-
-defineExpose({
-    ListaClientes,
-    ListaVendas
-});
 </script>
